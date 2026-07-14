@@ -1,36 +1,85 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Harmonic Crescent Pet
 
-## Getting Started
+Landing page institucional para a **Harmonic Crescent Pet** — clínica e pet shop premium que oferece banho & tosa, atendimento veterinário, hotel para pets e loja de produtos selecionados.
 
-First, run the development server:
+## Tipo de Projeto
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Site institucional / landing page de página única (SPA-style), construído com Next.js App Router e Server Components. Sem banco de dados ou autenticação — conteúdo estático gerenciado via `src/lib/content.ts`.
+
+## Tech Stack
+
+| Camada | Tecnologia |
+|---|---|
+| Framework | Next.js 16 (App Router) |
+| UI | React 19 |
+| Linguagem | TypeScript 5 |
+| Estilização | TailwindCSS 4 |
+| Fontes | Geist, Geist Mono, Playfair Display (Google Fonts) |
+| Lint/Type | ESLint 9 + tsc |
+
+## Estrutura do Projeto
+
+```
+src/
+├── app/
+│   ├── layout.tsx          # Root layout com metadados e fontes
+│   ├── page.tsx            # Home page (Server Component)
+│   └── globals.css
+├── components/
+│   ├── layout/
+│   │   ├── header.tsx
+│   │   └── footer.tsx
+│   └── sections/
+│       ├── hero-section.tsx
+│       ├── services-section.tsx
+│       ├── about-section.tsx
+│       └── testimonials-section.tsx
+├── lib/
+│   └── content.ts          # Dados estáticos (nav, serviços, depoimentos)
+└── types/
+    └── index.ts            # Types globais (NavLink, Service, Testimonial)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Seções da Página
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Hero** — chamada principal com CTA
+- **Serviços** — Banho & Tosa, Atendimento Veterinário, Hotel para Pets, Pet Shop
+- **Sobre** — história e diferenciais da empresa
+- **Depoimentos** — avaliações de clientes reais
+- **Rodapé** — contato e links
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Como Rodar
 
-## Learn More
+```bash
+# Instalar dependências
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+# Servidor de desenvolvimento (porta 3000)
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Build de produção
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts Disponíveis
 
-## Deploy on Vercel
+```bash
+npm run dev          # Servidor local
+npm run build        # Build de produção
+npm run start        # Iniciar build de produção
+npm run lint         # Lint com ESLint
+npm run type-check   # Checagem de tipos com tsc
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Variáveis de Ambiente
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copie `.env.example` para `.env.local` antes de rodar:
+
+```bash
+cp .env.example .env.local
+```
+
+## Deploy
+
+Compatível com [Vercel](https://vercel.com) — basta conectar o repositório. Para outros provedores, use `npm run build` e sirva a pasta `.next/`.
